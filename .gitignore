@@ -4,7 +4,7 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 /scratch/
-results/*
+results/
 .DS_Store
 Thumbs.db
 .vscode/
