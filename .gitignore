@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.ipynb_checkpoints/
+/scratch/
+results/*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

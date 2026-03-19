@@ -1,0 +1,66 @@
+# Behavior-Aware AI - Configuration
+# IJCAI 2024 Paper: Designing Behavior-Aware AI to Improve Human-AI Team Performance
+
+paths:
+  scratch_data: # path where full woofnette dataset is stored
+  scratch_models: # path where trained models are stored
+
+classes:
+  - church
+  - garbage truck
+  - gas pump
+  - golf ball
+  - parachute
+  - Rhodesian ridgeback
+  - Australian terrier
+  - Border terrier
+  - Old English sheepdog
+  - Dingo
+
+# Classes 0-4 are objects (easy), 5-9 are dog breeds (hard)
+objects: [church, garbage truck, gas pump, golf ball, parachute]
+dogs: [Rhodesian ridgeback, Australian terrier, Border terrier, Old English sheepdog, Dingo]
+
+# Human accuracy per class (from pilot study)
+human_accuracy:
+  church: 0.87
+  garbage truck: 0.84
+  gas pump: 0.81
+  golf ball: 0.90
+  parachute: 0.86
+  Rhodesian ridgeback: 0.51
+  Australian terrier: 0.27
+  Border terrier: 0.41
+  Old English sheepdog: 0.56
+  Dingo: 0.52
+
+# College Admission experiment defaults
+college_admission:
+  n_instances: 100000
+  minority_prop: 0.25
+  threshold: 0.5
+  prob_min: 0.5
+  prob_max: 1.0
+  flip_qmax: 0.1
+  model_type: RF
+  max_depth: 5
+  test_size: 0.2
+  seeds: [25, 303, 458, 712, 295]
+
+# WoofNette experiment defaults
+woofnette:
+  image_size: [128, 128, 3]
+  num_classes: 10
+  batch_size: 512
+  confidence_predictor:
+    backbone: resnet50
+    epochs: 500
+    optimizer: sgd
+    loss: mean_squared_error
+  simulation:
+    backbone: resnet50
+    target_accuracies: [0.35, 0.50, 0.65, 0.80, 0.95]
+    seeds: [42, 123, 456, 789, 101]
+
+# Likert scale mapping (used in pilot study data)
+likert_to_numeric: {10: 10, 20: 32.5, 30: 55, 40: 77.5, 50: 100}
